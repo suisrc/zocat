@@ -19,8 +19,10 @@ GET {{BASE}}/?action=healthz
 Content-Type: application/json
 
 // -----------------------------------------------
-// front2
+// zocat
 
 ### 
 GET {{BASE}}/site/list123456
 
+### 
+GET {{BASE}}/

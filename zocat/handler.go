@@ -25,7 +25,7 @@ import (
 
 var (
 	G = struct {
-		Config Config `json:"front2"`
+		Config Config `json:"zocat"`
 	}{}
 )
 
@@ -54,8 +54,8 @@ func Load(www fs.FS, ifn InitFunc) {
 	flag.Var(zoc.NewStrArr(&G.Config.TmplFile, []string{"^app.", "^umi.", "^runtime.", ".html", ".htm", ".css", ".map", ".js", ".json"}), "f2tfile", "replace tmpl file")
 	flag.BoolVar(&G.Config.Change, "f2change", false, "change file when file change")
 
-	zoo.Register("41-front2", &G, func(svc zoo.SvcKit) zoo.Closed {
-		hdl := NewHandler(www, G.Config, "[_front2_]")
+	zoo.Register("41-zocat", &G, func(svc zoo.SvcKit) zoo.Closed {
+		hdl := NewHandler(www, G.Config, "[_zoocat_]")
 		svc.Router("", hdl.Serve)
 		if G.Config.ShowPath != "" {
 			svc.Router("GET "+G.Config.ShowPath, hdl.ShowFiles)
@@ -88,7 +88,7 @@ func (hdl *FrontHandler) Init(www fs.FS) *FrontHandler {
 	for kk := range hdl.Config.Routers {
 		if len(kk) > 2 && kk[0] == '@' {
 			if _, ok := hdl.Actions[kk[:2]]; !ok {
-				zoc.Logn("[_front2_]: routers action not found (ignore),", kk)
+				zoc.Logn("[_zoocat_]: routers action not found (ignore),", kk)
 				continue // 没有对应的操作， 忽略
 			}
 		}

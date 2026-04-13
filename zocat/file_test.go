@@ -9,7 +9,7 @@ import (
 	"github.com/suisrc/zoo/zoc"
 )
 
-// go test -v zocat/front2/file_test.go -run Test_files
+// go test -v zocat/file_test.go -run Test_files
 
 func Test_files(t *testing.T) {
 	fim, _ := zocat.GetRefFileMap(os.DirFS("../../www"))
@@ -19,7 +19,7 @@ func Test_files(t *testing.T) {
 	zoc.Logn("===============================")
 }
 
-// go test -v app/front2/file_test.go -run Test_result
+// go test -v zocat/file_test.go -run Test_result
 
 func Test_result(t *testing.T) {
 	result := "success"
